@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/DEIN-USERNAME/my-argocd-workshop
+    repoURL: https://github.com/freimd/argocd-workshop
     targetRevision: main
     # Zeigt auf den Ordner mit den Child-Application-YAMLs
     path: apps

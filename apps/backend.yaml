@@ -8,12 +8,12 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/DEIN-USERNAME/my-argocd-workshop
+    repoURL: https://github.com/freimd/argocd-workshop
     targetRevision: main
     path: manifests/backend
   destination:
     server: https://kubernetes.default.svc
     namespace: workshop
   syncPolicy:
-    syncOptions:
+      syncOptions:
       - CreateNamespace=true
