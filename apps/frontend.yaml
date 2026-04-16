@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: frontend
+  namespace: argocd
+  # finalizers sorgt dafür dass beim Löschen der Application
+  # auch alle Kubernetes-Ressourcen gelöscht werden (Cascade Delete)
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/DEIN-USERNAME/my-argocd-workshop
+    targetRevision: main
+    path: manifests/frontend
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: workshop
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
